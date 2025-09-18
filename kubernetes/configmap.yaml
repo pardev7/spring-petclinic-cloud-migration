@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: petclinic-config
+  namespace: petclinic
+  labels:
+    app.kubernetes.io/name: spring-petclinic
+    app.kubernetes.io/component: application
+data:
+  MYSQL_URL: "petclinic-mysql.${RDS_ENDPOINT}:3306/petclinic"
+  MYSQL_USER: "petclinic_admin"
+  SPRING_PROFILES_ACTIVE: "mysql"
+  JAVA_OPTS: "-Xms512m -Xmx1024m"
+  SPRING_DATASOURCE_URL: "jdbc:mysql://petclinic-mysql.${RDS_ENDPOINT}:3306/petclinic?useSSL=true&requireSSL=true&serverTimezone=UTC"
+  SPRING_DATASOURCE_USERNAME: "petclinic_admin"
+  SPRING_JPA_HIBERNATE_DDL_AUTO: "none"
+  SPRING_SQL_INIT_MODE: "always"
+  MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: "*"
+  LOGGING_LEVEL_ORG_SPRINGFRAMEWORK: "INFO"

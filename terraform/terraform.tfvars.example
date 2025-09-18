@@ -1,0 +1,32 @@
+# Spring PetClinic AWS Configuration
+# Copy this file to terraform.tfvars and update the values
+
+# AWS Configuration
+aws_region = "us-east-1"
+environment = "dev"
+
+# VPC Configuration
+vpc_cidr = "10.0.0.0/16"
+
+# EKS Configuration
+kubernetes_version = "1.28"
+node_instance_types = ["t3.medium"]
+node_min_size = 1
+node_max_size = 3
+node_desired_size = 2
+
+# RDS Configuration
+db_instance_class = "db.t3.micro"
+db_allocated_storage = 20
+db_username = "petclinic_admin"
+db_password = "PetClinic@2024!Secure"
+db_name = "petclinic"
+
+# Tags
+tags = {
+  Project     = "spring-petclinic"
+  Environment = "dev"
+  ManagedBy   = "terraform"
+  Owner       = "devops-team"
+  CostCenter  = "IT-001"
+}
